@@ -1,0 +1,28 @@
+# Maven build output
+/target/
+
+# Eclipse, IntelliJ, VS Code
+*.class
+*.log
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+*.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Spring Boot / application config
+application.properties
+src/main/resources/application.properties
+
+# Maven wrapper
+.mvn/
+
+# Temporary files
+*.tmp
+*.swp
+*~

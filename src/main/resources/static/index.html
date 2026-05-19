@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CRUD de Autos</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 40px;
+        background: #f4f4f4;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background: #007bff;
+        color: white;
+      }
+      .form-container {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CRUD de Autos</h1>
+
+    <div class="form-container">
+      <h3>Agregar nuevo auto</h3>
+      <input type="text" id="marca" placeholder="Marca" />
+      <input type="number" id="anno" placeholder="Año" />
+      <input type="number" id="capacidad" placeholder="Capacidad" />
+      <input type="number" id="precio" placeholder="Precio" />
+      <button onclick="crearAuto()">Guardar</button>
+    </div>
+
+    <table id="tablaAutos">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Marca</th>
+          <th>Año</th>
+          <th>Capacidad</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      // URL base de la API REST de autos.
+      const API_URL = "http://localhost:8100/api/v1/autos";
+
+      // Carga la lista de autos desde el servidor y la muestra en la tabla.
+      async function cargarAutos() {
+        const res = await fetch(API_URL);
+        const autos = await res.json();
+        const tabla = document.querySelector("#tablaAutos tbody");
+        tabla.innerHTML = "";
+        autos.forEach((a) => {
+          tabla.innerHTML += `
+                    <tr>
+                        <td>${a.id}</td>
+                        <td>${a.marca}</td>
+                        <td>${a.anno}</td>
+                        <td>${a.capacidad}</td>
+                        <td>$ ${a.precio}</td>
+                    </tr>`;
+        });
+      }
+
+      // Envía un nuevo auto al backend y recarga la tabla.
+      async function crearAuto() {
+        const auto = {
+          marca: document.getElementById("marca").value,
+          anno: document.getElementById("anno").value,
+          capacidad: document.getElementById("capacidad").value,
+          precio: document.getElementById("precio").value,
+        };
+
+        await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(auto),
+        });
+
+        // Limpiar inputs y recargar la tabla.
+        document.querySelectorAll("input").forEach((i) => (i.value = ""));
+        cargarAutos();
+      }
+
+      cargarAutos(); // Carga inicial de la lista de autos.
+    </script>
+  </body>
+</html>
