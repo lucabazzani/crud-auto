@@ -15,7 +15,6 @@ public class IAutoServiceImpl implements IAutoService {
     private AutoRepository repo;
 
     @Override
-    // Guarda un nuevo auto en la base de datos.
     public Auto crear(Auto a) {
         return repo.save(a);
     }

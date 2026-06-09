@@ -1,28 +1,32 @@
-# Maven build output
-/target/
-
-# Eclipse, IntelliJ, VS Code
+.idea/
+.vscode/
 *.class
 *.log
 *.iml
 *.ipr
 *.iws
-.idea/
-.vscode/
-*.settings/
-
-# OS files
 .DS_Store
 Thumbs.db
+node_modules/
 
-# Spring Boot / application config
-application.properties
-src/main/resources/application.properties
+# --- FRONTEND ---
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/node_modules/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
 
-# Maven wrapper
-.mvn/
+# --- BACKEND ---
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/*.settings/
+backend/src/main/resources/application.properties
 
-# Temporary files
+# --- TEMPORALES ---
 *.tmp
 *.swp
 *~

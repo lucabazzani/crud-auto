@@ -11,7 +11,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1")
 @CrossOrigin(origins = "*")
-// Controlador REST que expone los endpoints para gestionar autos.
 public class AutoResource {
     @Autowired
     // Servicio que contiene la lógica de negocio para autos.
